@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serí – The Gourmet Kitchen | Artisanal Bakes & Catering, Jaipur</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand">
+        <img src="images/logo.png" alt="Serí – The Gourmet Kitchen Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Serí</span>
+          <span class="brand-tagline">The Gourmet Kitchen</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#menu">Menu</a>
+        <a href="#events">Events &amp; Workshops</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact" class="btn-nav">Order / Enquire</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge-award">★ Zomato Restaurant Awards 2026 – Top Partner in Desserts, Jaipur</span>
+        <h1>Artisanal Bakes, Handcrafted Savouries &amp; Curated Celebrations</h1>
+        <p>
+          Run by Chef Seher Bhatia &amp; Gauri in Jaipur. Everything at Serí is made fresh on order — from custom celebration cakes and signature dessert tubs to guilt-free bakes, brand launches, and festive catering.
+        </p>
+        <div class="hero-buttons">
+          <a href="#menu" class="btn btn-primary">Explore Menu</a>
+          <a href="#contact" class="btn btn-outline">Custom Cake &amp; Event Enquiry</a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <div class="img-crop-frame hero-frame">
+          <img src="images/dessert-box-hamper.jpg" alt="Serí Signature Dessert Box with Tiramisu, Tres Leches and Matilda Tubs" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="section about-section">
+    <div class="container about-grid">
+      <div class="about-images">
+        <div class="img-crop-frame about-card-img">
+          <img src="images/custom-bride-cake.jpg" alt="Custom Celebration Cake by Serí Jaipur" />
+        </div>
+        <div class="img-crop-frame about-card-img">
+          <img src="images/catering-spread.jpg" alt="Handcrafted Savoury and Fruit Catering Platter by Serí" />
+        </div>
+      </div>
+
+      <div class="about-text">
+        <span class="section-subtitle">Our Story</span>
+        <h2>Crafted Fresh, Thoughtfully Curated in Jaipur</h2>
+        <p>
+          <strong>Serí – The Gourmet Kitchen</strong> began with a simple promise: every gathering deserves food that tastes as memorable as it looks. Founded by Chef Seher Bhatia and Gauri in Jaipur, our kitchen blends classic French-inspired patisserie with handcrafted Indian and global savouries.
+        </p>
+        <p>
+          Whether you are ordering a single Belgian chocolate tub, a sugar-free and gluten-free tea cake, a bespoke wedding cake, or full-scale catering for a Diwali celebration, every item is prepared fresh to order.
+        </p>
+
+        <div class="highlights-row">
+          <div class="highlight-box">
+            <strong>100% Fresh</strong>
+            <span>Made on order in Jaipur</span>
+          </div>
+          <div class="highlight-box">
+            <strong>Guilt-Free Range</strong>
+            <span>Gluten-free &amp; sugar-free options</span>
+          </div>
+          <div class="highlight-box">
+            <strong>Bespoke Events</strong>
+            <span>Brand launches, weddings &amp; workshops</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section id="menu" class="section menu-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Signature Creations</span>
+        <h2>Our Menu</h2>
+        <p>Filter by category or toggle guilt-free / eggless options below.</p>
+      </div>
+
+      <!-- Interactive Filter & Dietary Controls -->
+      <div class="menu-controls">
+        <div class="category-filters" id="categoryFilters">
+          <button class="filter-btn active" data-category="all">All Items</button>
+          <button class="filter-btn" data-category="cakes">Cakes &amp; Loaves</button>
+          <button class="filter-btn" data-category="tubs">Dessert Tubs &amp; Hampers</button>
+          <button class="filter-btn" data-category="pastries">Pastries &amp; Macarons</button>
+          <button class="filter-btn" data-category="guilt-free">Guilt-Free</button>
+        </div>
+
+        <label class="dietary-toggle">
+          <input type="checkbox" id="egglessOnly" />
+          <span>Show 100% Eggless Only</span>
+        </label>
+      </div>
+
+      <!-- Dynamic Menu Grid (Rendered via script.js) -->
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- Events, Catering & Workshops Section -->
+  <section id="events" class="section events-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Beyond the Kitchen</span>
+        <h2>Catering, Brand Collaborations &amp; Workshops</h2>
+        <p>From intimate festive dinners to corporate showcases and hands-on baking sessions.</p>
+      </div>
+
+      <div class="events-grid">
+        <article class="event-card">
+          <div class="img-crop-frame event-img">
+            <img src="images/diwali-party-spread.jpg" alt="Diwali Party Curated Catering Spread by Serí" />
+          </div>
+          <div class="event-body">
+            <span class="event-tag">Festive &amp; Social Catering</span>
+            <h3>Diwali Celebrations &amp; Custom Party Menus</h3>
+            <p>
+              Every gathering deserves a spread that leaves an impression. From curated starters like mini sliders, falafel bites, and samosas to full festive lunch and dinner menus, Serí handles the food while you focus on the festivities.
+            </p>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <div class="img-crop-frame event-img">
+            <img src="images/catering-spread.jpg" alt="Brand Showcase Catering by Serí" />
+          </div>
+          <div class="event-body">
+            <span class="event-tag">Brand Events</span>
+            <h3>Custom Brand Collaborations (Victoria’s Secret)</h3>
+            <p>
+              Thoughtfully tailored culinary experiences aligned with brand aesthetics—including custom-detailed cookies and signature beverages created for Victoria’s Secret in Jaipur.
+            </p>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <div class="img-crop-frame event-img">
+            <img src="images/belgium-chocolate-cake.jpg" alt="Chocolate and Baking Workshops by Chef Seher Bhatia" />
+          </div>
+          <div class="event-body">
+            <span class="event-tag">Workshops</span>
+            <h3>MCG Ajmer &amp; MG Select Jaipur Workshops</h3>
+            <p>
+              Chef Seher Bhatia brings interactive baking and chocolate workshops to schools and lifestyle venues—including her inaugural baking workshop at Mayo College Girls’ School (MCG), Ajmer and an afternoon chocolate workshop with MG Select Jaipur.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews Section -->
+  <section id="reviews" class="section reviews-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Client Love</span>
+        <h2>What Our Customers Say</h2>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <p class="quote">“The cake was absolutely gorgeous... so elegant, beautifully made, and honestly even more delicious than it looked! Everyone kept asking where I got it from.”</p>
+          <span class="reviewer">— Custom Celebration Cake Client</span>
+        </div>
+
+        <div class="review-card">
+          <p class="quote">“We love the cake — it was so tasty and looked exactly like the picture. Everyone really liked it!”</p>
+          <span class="reviewer">— Jaipur Party Order</span>
+        </div>
+
+        <div class="review-card">
+          <p class="quote">“Your carrot cake is just too good... it’s seriously THAT good! And the party food spread was amazing.”</p>
+          <span class="reviewer">— Repeat Customer, Jaipur</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Estimator & Custom Enquiry Section -->
+  <section id="contact" class="section contact-section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <span class="section-subtitle">Get in Touch</span>
+        <h2>Place an Order or Plan an Event</h2>
+        <p>
+          Need a custom cake, festive gift hamper, or event catering menu? Use our quick estimator to check approximate pricing and send us your enquiry directly.
+        </p>
+
+        <ul class="contact-list">
+          <li><strong>Location:</strong> C-Scheme / Ramnagar Extension, Jaipur, Rajasthan</li>
+          <li><strong>Call / WhatsApp:</strong> <a href="tel:+918107142296">+91 81071 42296</a></li>
+          <li><strong>Instagram:</strong> <a href="https://www.instagram.com/seri_thegourmetkitchen" target="_blank" rel="noopener">@seri_thegourmetkitchen</a></li>
+          <li><strong>Delivery Platforms:</strong> Also available on Swiggy &amp; Zomato (Jaipur)</li>
+        </ul>
+      </div>
+
+      <div class="enquiry-card">
+        <h3>Custom Order &amp; Catering Estimator</h3>
+        <form id="enquiryForm">
+          <div class="form-group">
+            <label for="customerName">Your Name *</label>
+            <input type="text" id="customerName" placeholder="e.g., Kanishka Mathur" required />
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone">Phone / WhatsApp Number *</label>
+            <input type="tel" id="customerPhone" placeholder="e.g., 9876543210" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="orderType">Order / Service Type</label>
+              <select id="orderType">
+                <option value="cake" data-rate="1200">Custom Celebration Cake (₹1,200 / kg)</option>
+                <option value="hamper" data-rate="1050">Dessert / Macaron Gift Box (₹1,050 / box)</option>
+                <option value="guiltfree" data-rate="850">Guilt-Free Loaf / Cookie Hamper (₹850)</option>
+                <option value="catering" data-rate="650">Event / Party Catering (₹650 / guest)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="quantity">Quantity (Kg / Boxes / Guests)</label>
+              <input type="number" id="quantity" min="1" max="200" value="1" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="eventDate">Preferred Date *</label>
+              <input type="date" id="eventDate" required />
+            </div>
+
+            <div class="form-group">
+              <label for="dietPreference">Dietary Preference</label>
+              <select id="dietPreference">
+                <option value="Eggless">100% Eggless</option>
+                <option value="Gluten-Free & Sugar-Free">Gluten-Free &amp; Sugar-Free</option>
+                <option value="Standard">Standard</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="estimate-box">
+            <span>Estimated Total:</span>
+            <strong id="estimatedPrice">₹1,200</strong>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Flavour / Theme / Event Notes</label>
+            <textarea id="notes" rows="3" placeholder="Tell us about your flavour, cake message, or event details..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Submit Enquiry</button>
+          <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p><strong>Serí – The Gourmet Kitchen</strong> | Artisanal Bakes &amp; Handcrafted Savouries, Jaipur</p>
+      <p class="footer-note">Student Web Development Project by Kanishka Mathur (Roll No: 26120616) • Built with permission from Serí</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
