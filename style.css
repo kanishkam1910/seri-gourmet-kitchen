@@ -22,16 +22,16 @@ html {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   background-color: var(--cream);
   color: var(--text-dark);
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 h1, h2, h3, .brand-name {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   color: var(--burgundy);
-  line-height: 1.2;
+  line-height: 1.22;
 }
 
 .container {
@@ -40,32 +40,34 @@ h1, h2, h3, .brand-name {
   margin: 0 auto;
 }
 
-/* Image Frame: Crops out Instagram carousel arrows & bottom pagination dots */
+/* Balanced Image Frames (No Stretching or Squishing) */
 .img-crop-frame {
   overflow: hidden;
   border-radius: var(--radius);
   background-color: var(--cream-alt);
   position: relative;
+  width: 100%;
 }
 
 .img-crop-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  transform: scale(1.13); /* Gently zooms past edge arrows & bottom dots */
+  /* Keeps the food in the upper-center of screenshots and hides bottom white UI */
+  object-position: center 22%;
+  transform: scale(1.06);
   transition: transform 0.35s ease;
   display: block;
 }
 
 .img-crop-frame:hover img {
-  transform: scale(1.18);
+  transform: scale(1.1);
 }
 
 /* Navbar */
 .navbar {
   background-color: var(--white);
-  border-bottom: 1px solid rgba(88, 21, 35, 0.1);
+  border-bottom: 1px solid rgba(88, 21, 35, 0.12);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -86,8 +88,8 @@ h1, h2, h3, .brand-name {
 }
 
 .brand-logo {
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   object-fit: cover;
   border: 1.5px solid var(--gold);
@@ -99,14 +101,17 @@ h1, h2, h3, .brand-name {
 }
 
 .brand-name {
-  font-size: 1.65rem;
+  font-size: 1.7rem;
   font-weight: 700;
+  font-style: italic;
   color: var(--burgundy);
+  letter-spacing: 0.01em;
 }
 
 .brand-tagline {
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
@@ -114,13 +119,13 @@ h1, h2, h3, .brand-name {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.4rem;
 }
 
 .nav-links a {
   text-decoration: none;
   color: var(--text-dark);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 500;
   transition: color 0.2s;
 }
@@ -132,7 +137,7 @@ h1, h2, h3, .brand-name {
 .btn-nav {
   background-color: var(--burgundy);
   color: var(--white) !important;
-  padding: 0.55rem 1.1rem;
+  padding: 0.55rem 1.15rem;
   border-radius: 999px;
 }
 
@@ -154,7 +159,7 @@ h1, h2, h3, .brand-name {
   border-radius: 999px;
   text-decoration: none;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   cursor: pointer;
   border: 2px solid var(--burgundy);
   transition: all 0.2s ease;
@@ -203,21 +208,21 @@ h1, h2, h3, .brand-name {
   background-color: rgba(184, 134, 75, 0.16);
   color: var(--burgundy);
   border: 1px solid var(--gold);
-  padding: 0.35rem 0.85rem;
+  padding: 0.35rem 0.9rem;
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
   margin-bottom: 1rem;
 }
 
 .hero-content h1 {
-  font-size: 2.9rem;
+  font-size: 2.65rem;
   margin-bottom: 1rem;
 }
 
 .hero-content p {
   color: var(--text-muted);
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   margin-bottom: 1.75rem;
 }
 
@@ -228,7 +233,8 @@ h1, h2, h3, .brand-name {
 }
 
 .hero-frame {
-  height: 390px;
+  aspect-ratio: 4 / 3;
+  max-height: 360px;
   box-shadow: var(--shadow);
 }
 
@@ -246,15 +252,15 @@ h1, h2, h3, .brand-name {
 .section-subtitle {
   display: block;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--gold);
   margin-bottom: 0.4rem;
 }
 
 .section-header h2, .about-text h2, .contact-info h2 {
-  font-size: 2.3rem;
+  font-size: 2.15rem;
   margin-bottom: 0.6rem;
 }
 
@@ -277,13 +283,18 @@ h1, h2, h3, .brand-name {
 }
 
 .about-card-img {
-  height: 290px;
+  aspect-ratio: 3 / 4;
   box-shadow: var(--shadow);
+}
+
+.about-card-img img {
+  object-position: center center;
 }
 
 .about-text p {
   margin-bottom: 1rem;
   color: var(--text-muted);
+  font-size: 0.94rem;
 }
 
 .highlights-row {
@@ -303,11 +314,11 @@ h1, h2, h3, .brand-name {
 .highlight-box strong {
   display: block;
   color: var(--burgundy);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .highlight-box span {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
 }
 
@@ -333,8 +344,9 @@ h1, h2, h3, .brand-name {
   color: var(--burgundy);
   padding: 0.5rem 1rem;
   border-radius: 999px;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 500;
+  font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -348,15 +360,19 @@ h1, h2, h3, .brand-name {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 500;
   color: var(--burgundy);
   cursor: pointer;
 }
 
+.dietary-toggle input {
+  width: auto;
+}
+
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
   gap: 1.5rem;
 }
 
@@ -370,7 +386,7 @@ h1, h2, h3, .brand-name {
 }
 
 .menu-card .img-crop-frame {
-  height: 210px;
+  aspect-ratio: 4 / 3;
   border-radius: 0;
 }
 
@@ -389,7 +405,7 @@ h1, h2, h3, .brand-name {
 }
 
 .tag {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   padding: 0.2rem 0.55rem;
   border-radius: 6px;
@@ -419,18 +435,18 @@ h1, h2, h3, .brand-name {
 }
 
 .menu-card-title h3 {
-  font-size: 1.3rem;
+  font-size: 1.2rem;
 }
 
 .price {
   font-weight: 700;
   color: var(--burgundy);
-  font-size: 1rem;
+  font-size: 0.95rem;
   white-space: nowrap;
 }
 
 .menu-card-body p {
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
 }
 
@@ -453,7 +469,7 @@ h1, h2, h3, .brand-name {
 }
 
 .event-img {
-  height: 210px;
+  aspect-ratio: 4 / 3;
   border-radius: 0;
 }
 
@@ -462,20 +478,20 @@ h1, h2, h3, .brand-name {
 }
 
 .event-tag {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--gold);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
 }
 
 .event-body h3 {
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   margin: 0.35rem 0 0.6rem;
 }
 
 .event-body p {
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
 }
 
@@ -498,11 +514,11 @@ h1, h2, h3, .brand-name {
   font-style: italic;
   color: var(--text-dark);
   margin-bottom: 0.9rem;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .reviewer {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--burgundy);
 }
@@ -522,6 +538,7 @@ h1, h2, h3, .brand-name {
 .contact-info p {
   color: var(--text-muted);
   margin-bottom: 1.25rem;
+  font-size: 0.94rem;
 }
 
 .contact-list {
@@ -529,6 +546,7 @@ h1, h2, h3, .brand-name {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  font-size: 0.9rem;
 }
 
 .contact-list a {
@@ -545,7 +563,7 @@ h1, h2, h3, .brand-name {
 }
 
 .enquiry-card h3 {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   margin-bottom: 1.2rem;
 }
 
@@ -561,7 +579,7 @@ h1, h2, h3, .brand-name {
 
 label {
   display: block;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   margin-bottom: 0.35rem;
 }
@@ -572,7 +590,7 @@ input, select, textarea {
   border: 1px solid #d8c8cc;
   border-radius: 8px;
   font-family: inherit;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
 }
 
 input:focus, select:focus, textarea:focus {
@@ -592,13 +610,13 @@ input:focus, select:focus, textarea:focus {
 }
 
 .estimate-box strong {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   color: var(--burgundy);
 }
 
 .form-feedback {
   margin-top: 0.85rem;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: #1e6b38;
 }
@@ -609,10 +627,11 @@ input:focus, select:focus, textarea:focus {
   color: var(--cream);
   text-align: center;
   padding: 2rem 0;
+  font-size: 0.9rem;
 }
 
 .footer-note {
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   opacity: 0.85;
   margin-top: 0.35rem;
 }
