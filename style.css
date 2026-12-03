@@ -52,12 +52,14 @@ h1, h2, h3, .brand-name {
 .img-crop-frame img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  /* Keeps the food in the upper-center of screenshots and hides bottom white UI */
-  object-position: center 22%;
-  transform: scale(1.06);
-  transition: transform 0.35s ease;
+  object-fit: contain;
+  transform: none;
+  transition: transform 0.25s ease;
   display: block;
+}
+
+.img-crop-frame:hover img {
+  transform: scale(1.03);
 }
 
 .img-crop-frame:hover img {
