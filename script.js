@@ -7,7 +7,7 @@ const menuItems = [
     eggless: true,
     guiltFree: false,
     bestseller: true,
-    images/custom-celebration-cake.jpg
+    image: "images/belgium-chocolate-cake.jpg",
     description: "Moist celebration cake crafted with rich Belgian chocolate for a deep, classic flavour."
   },
   {
@@ -17,7 +17,7 @@ const menuItems = [
     eggless: true,
     guiltFree: false,
     bestseller: false,
-    image: "images/custom-bride-cake.jpg",
+    image: "images/custom-celebration-cake.jpg",
     description: "Bespoke theme cakes designed fresh on order for bridal showers, birthdays, and milestones."
   },
   {
