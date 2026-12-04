@@ -49,21 +49,27 @@ h1, h2, h3, .brand-name {
   width: 100%;
 }
 
+..img-crop-frame {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background-color: var(--cream-alt);
+  position: relative;
+  width: 100%;
+}
+
 .img-crop-frame img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  transform: none;
-  transition: transform 0.25s ease;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.12);
+  transform-origin: center;
+  transition: transform 0.3s ease;
   display: block;
 }
 
 .img-crop-frame:hover img {
-  transform: scale(1.03);
-}
-
-.img-crop-frame:hover img {
-  transform: scale(1.1);
+  transform: scale(1.16);
 }
 
 /* Navbar */
