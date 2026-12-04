@@ -7,7 +7,7 @@ const menuItems = [
     eggless: true,
     guiltFree: false,
     bestseller: true,
-    image: "images/belgium-chocolate-cake.jpg",
+    images/custom-celebration-cake.jpg
     description: "Moist celebration cake crafted with rich Belgian chocolate for a deep, classic flavour."
   },
   {
