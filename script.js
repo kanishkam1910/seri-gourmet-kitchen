@@ -197,3 +197,119 @@ enquiryForm.addEventListener("submit", (event) => {
 
 // Initialize Menu on Page Load
 renderMenu();
+
+// 6. Interactive Swiggy & Instagram Flavour Explorer
+const flavourCatalog = {
+  swiggy: [
+    {
+      name: "Midnight Crunch Cake",
+      price: "₹1,250",
+      tag: "Swiggy Menu • 100% Veg",
+      notes: "Moist chocolate cake layered with rich Belgian chocolate ganache and crunchy butterscotch bits for the perfect mix of creamy and crunch."
+    },
+    {
+      name: "Strawberry Chocolate Cake",
+      price: "₹1,300",
+      tag: "Swiggy Menu • Seasonal",
+      notes: "Rich chocolate cake layered with smooth chocolate cream and fresh strawberries, balancing deep cocoa with fruity sweetness."
+    },
+    {
+      name: "Black Forest Cake",
+      price: "₹1,249",
+      tag: "Swiggy Menu • Classic",
+      notes: "Layers of rich chocolate sponge with smooth ganache, fresh whipped cream, and juicy cherries."
+    },
+    {
+      name: "Pineapple Cake",
+      price: "₹1,050",
+      tag: "Swiggy Menu • Light & Fruity",
+      notes: "Soft, moist vanilla cake layered with juicy pineapple chunks and a light, creamy frosting."
+    },
+    {
+      name: "Mix Fruit Cake",
+      price: "₹1,200",
+      tag: "Swiggy Menu • Fresh Fruit",
+      notes: "Soft, moist vanilla sponge loaded with juicy seasonal fruits and lightly frosted for an indulgent bite."
+    },
+    {
+      name: "Almond Croissant & Chocolate Macaron",
+      price: "Assorted",
+      tag: "Swiggy Best-Sellers",
+      notes: "Flaky French-style almond croissant and crisp, chewy chocolate macarons baked fresh in C-Scheme."
+    }
+  ],
+  instagram: [
+    {
+      name: "Signature Sushi Cake",
+      price: "Custom Order",
+      tag: "Instagram Special • Savoury",
+      notes: "Crafted for sushi lovers who can never say no—layered savoury sushi tiers styled like a celebration cake. Available on pre-order."
+    },
+    {
+      name: "Mixed Berry Chocolate Macaron Cake",
+      price: "Custom Order",
+      tag: "Instagram Special • Celebration",
+      notes: "Loaded with rich chocolate, topped with fresh berries, and finished with dreamy mixed berry macarons for a fruity-indulgent balance."
+    },
+    {
+      name: "Chocolate Raspberry Cake",
+      price: "Custom Order",
+      tag: "Instagram Favourite",
+      notes: "Velvety dark chocolate sponge paired with tart, vibrant raspberry layers—one of Serí's most-loved custom celebration flavours."
+    },
+    {
+      name: "Pinterest-Style Cartoon Drip Cake",
+      price: "Custom Order",
+      tag: "Chef Seher Custom",
+      notes: "Hand-piped vintage cartoon-style strawberry drip cake designed for birthdays and bespoke themed milestones."
+    }
+  ]
+};
+
+const flavourTabs = document.querySelectorAll(".flavour-tab");
+const flavourPillsContainer = document.getElementById("flavourPills");
+const flavourDetailBox = document.getElementById("flavourDetailBox");
+
+let currentFlavourGroup = "swiggy";
+let currentFlavourIndex = 0;
+
+function renderFlavourExplorer() {
+  if (!flavourPillsContainer || !flavourDetailBox) return;
+
+  const items = flavourCatalog[currentFlavourGroup];
+  flavourPillsContainer.innerHTML = "";
+
+  items.forEach((item, idx) => {
+    const pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = `flavour-pill ${idx === currentFlavourIndex ? "active" : ""}`;
+    pill.textContent = item.name;
+    pill.addEventListener("click", () => {
+      currentFlavourIndex = idx;
+      renderFlavourExplorer();
+    });
+    flavourPillsContainer.appendChild(pill);
+  });
+
+  const selected = items[currentFlavourIndex];
+  flavourDetailBox.innerHTML = `
+    <div class="flavour-detail-top">
+      <h4>${selected.name}</h4>
+      <span class="price">${selected.price}</span>
+    </div>
+    <span class="tag tag-eggless" style="display:inline-block; margin-bottom:0.6rem;">${selected.tag}</span>
+    <p>${selected.notes}</p>
+  `;
+}
+
+flavourTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    flavourTabs.forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+    currentFlavourGroup = tab.getAttribute("data-group");
+    currentFlavourIndex = 0;
+    renderFlavourExplorer();
+  });
+});
+
+renderFlavourExplorer();
