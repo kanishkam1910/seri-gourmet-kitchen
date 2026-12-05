@@ -49,14 +49,6 @@ h1, h2, h3, .brand-name {
   width: 100%;
 }
 
-..img-crop-frame {
-  overflow: hidden;
-  border-radius: var(--radius);
-  background-color: var(--cream-alt);
-  position: relative;
-  width: 100%;
-}
-
 .img-crop-frame img {
   width: 100%;
   height: 100%;
@@ -456,6 +448,89 @@ h1, h2, h3, .brand-name {
 .menu-card-body p {
   font-size: 0.85rem;
   color: var(--text-muted);
+}
+
+/* Interactive Swiggy & Instagram Flavour Explorer */
+.flavour-archive {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: var(--cream);
+  border: 1px solid rgba(88, 21, 35, 0.16);
+  border-radius: var(--radius);
+}
+
+.flavour-archive-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.flavour-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.flavour-tab {
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--burgundy);
+  background: transparent;
+  color: var(--burgundy);
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.flavour-tab.active {
+  background: var(--burgundy);
+  color: var(--white);
+}
+
+.flavour-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.flavour-pill {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: var(--white);
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.flavour-pill.active,
+.flavour-pill:hover {
+  background: var(--gold);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.flavour-detail-box {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: var(--white);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--burgundy);
+  box-shadow: var(--shadow);
+}
+
+.flavour-detail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
 }
 
 /* Events */
